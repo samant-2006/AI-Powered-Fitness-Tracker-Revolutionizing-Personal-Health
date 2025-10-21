@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI-Powered Fitness Tracker | Revolutionizing Personal Health</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.net.min.js"></script>
+
+    <style>
+        :root {
+            --dark-bg: #0D0D1A;
+            --glass-bg: rgba(18, 18, 30, 0.5);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --neon-green: #00FFAB;
+            --neon-blue: #00BFFF;
+            --text-primary: #EAEAEA;
+            --text-secondary: #A0A0B0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--dark-bg);
+            color: var(--text-primary);
+            overflow-x: hidden;
+        }
+        
+        #vanta-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        header {
+            position: fixed;
+            top: 1rem;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 95%;
+            max-width: 1200px;
+            z-index: 100;
+            padding: 1rem 2rem;
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid var(--glass-border);
+            border-radius: 50px;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 1.2rem;
+            text-decoration: none;
+            color: var(--text-primary);
+        }
+        .logo i { color: var(--neon-green); margin-right: 0.5rem; }
+
+        .nav-buttons .btn {
+            background: none;
+            border: 1px solid var(--neon-green);
+            color: var(--neon-green);
+            padding: 0.7rem 1.5rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            text-shadow: 0 0 10px rgba(0, 255, 171, 0.3);
+            box-shadow: 0 0 15px rgba(0, 255, 171, 0.2) inset;
+        }
+
+        .nav-buttons .btn:hover {
+            background-color: var(--neon-green);
+            color: var(--dark-bg);
+            box-shadow: 0 0 25px rgba(0, 255, 171, 0.5);
+        }
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            padding-top: 8rem;
+        }
+
+        .hero-content { z-index: 2; width: 100%;}
+        .hero h1 { font-size: 3.5rem; line-height: 1.2; margin-bottom: 1rem; }
+        .hero p { font-size: 1.3rem; color: var(--text-secondary); margin-bottom: 2.5rem; }
+
+        .hero .btn {
+            background: var(--neon-green);
+            color: var(--dark-bg);
+            padding: 1.2rem 3rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 25px rgba(0, 255, 171, 0.5);
+            font-size: 1.1rem;
+            border: none;
+        }
+        .hero .btn:hover { transform: translateY(-5px) scale(1.05); }
+
+        section { padding: 6rem 0; }
+        .section-title { font-size: 2.8rem; text-align: center; margin-bottom: 4rem; }
+        
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+        .info-card {
+             background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+        }
+        .info-card i { font-size: 3rem; color: var(--neon-blue); margin-bottom: 1.5rem;}
+        .info-card h3 { font-size: 1.5rem; margin-bottom: 1rem; }
+        .info-card p { color: var(--text-secondary); }
+
+        .how-it-works-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            position: relative;
+        }
+        .step-card {
+            text-align: center;
+        }
+        .step-number {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--neon-green);
+            margin-bottom: 1rem;
+        }
+        .step-card h3 { font-size: 1.5rem; margin-bottom: 1rem; }
+        .step-card p { color: var(--text-secondary); }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            align-items: center;
+        }
+        .dashboard-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+        }
+        .calories-circle {
+            position: relative;
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            background: conic-gradient(var(--neon-green) 270deg, rgba(255, 255, 255, 0.1) 0deg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+        }
+        .calories-inner {
+            width: 150px;
+            height: 150px;
+            background: var(--dark-bg);
+            border-radius: 50%;
+            text-align: center;
+            padding-top: 40px;
+        }
+        .calories-value { font-size: 2.5rem; font-weight: 700; color: var(--text-primary); }
+        .calories-label { color: var(--text-secondary); }
+        .dashboard-card h3 { font-size: 1.8rem; margin-bottom: 1rem; }
+        .dashboard-card p { font-size: 1.1rem; color: var(--text-secondary); }
+        .dashboard-card i { font-size: 2.5rem; color: var(--neon-green); margin-right: 1rem; }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+        .feature-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 0 20px rgba(0, 191, 255, 0.2);
+        }
+        .feature-card i { font-size: 3rem; color: var(--neon-blue); margin-bottom: 1.5rem; text-shadow: 0 0 15px var(--neon-blue); }
+        .feature-card h3 { font-size: 1.5rem; margin-bottom: 1rem; }
+        .feature-card p { color: var(--text-secondary); }
+        .feature-card .mini-graph {
+            width: 100%;
+            height: 60px;
+            border: 1px solid var(--glass-border);
+            border-radius: 10px;
+            margin-top: 1rem;
+            background-image: url("data:image/svg+xml,%3csvg width='100%25' height='100%25' xmlns='http://www.w3.org/2000/svg'%3e%3crect width='100%25' height='100%25' fill='none'/%3e%3cpath d='M0 40 Q 50 10, 100 30 T 200 20 T 300 50' stroke='%2300FFAB' stroke-width='2' fill='none'/%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+
+        .discover-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1.5rem;
+        }
+        .discover-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: transform 0.3s ease, background-color 0.3s ease;
+        }
+        .discover-card:hover {
+             transform: translateY(-5px);
+             background-color: rgba(18, 18, 30, 0.8);
+        }
+        .discover-card i { font-size: 2.5rem; color: var(--neon-blue); margin-bottom: 1rem; }
+        .discover-card h3 { font-size: 1.1rem; }
+
+
+        .impact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            text-align: center;
+        }
+        .impact-metric .value { font-size: 3rem; font-weight: 700; color: var(--neon-green); text-shadow: 0 0 15px var(--neon-green); }
+        .impact-metric .label { font-size: 1.1rem; color: var(--text-secondary); }
+        
+        .future-carousel {
+            display: flex;
+            overflow-x: auto;
+            padding-bottom: 2rem;
+            scrollbar-width: thin;
+            scrollbar-color: var(--neon-blue) transparent;
+        }
+        .future-carousel::-webkit-scrollbar { height: 8px; }
+        .future-carousel::-webkit-scrollbar-thumb { background: var(--neon-blue); border-radius: 10px; }
+        
+        .future-card {
+            flex: 0 0 300px;
+            margin-right: 2rem;
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 2rem;
+        }
+        .future-card i { font-size: 2.5rem; color: var(--neon-blue); margin-bottom: 1rem; }
+        .future-card h3 { font-size: 1.3rem; }
+
+        footer {
+            padding: 3rem 2rem;
+            text-align: center;
+            border-top: 1px solid var(--glass-border);
+            margin-top: 4rem;
+        }
+        .footer-links { margin-bottom: 1rem; }
+        .footer-links a { color: var(--text-secondary); text-decoration: none; margin: 0 1rem; transition: color 0.3s ease; }
+        .footer-links a:hover { color: var(--neon-green); }
+
+        .auth-modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1001;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+        .auth-modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        .auth-modal {
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            width: 90%;
+            max-width: 420px;
+            padding: 2.5rem;
+            position: relative;
+        }
+        .close-modal {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            font-size: 1.5rem;
+            color: var(--text-secondary);
+            cursor: pointer;
+            border: none;
+            background: none;
+        }
+        .auth-toggle {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 2rem;
+        }
+        .auth-toggle-btn {
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            font-size: 1.2rem;
+            font-weight: 600;
+            padding: 0.5rem 1rem;
+            cursor: pointer;
+            position: relative;
+        }
+        .auth-toggle-btn.active {
+            color: var(--neon-green);
+        }
+        .auth-toggle-btn.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--neon-green);
+        }
+        .form-group { margin-bottom: 1.5rem; }
+        .form-group input {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            background: rgba(0,0,0,0.2);
+            border: 1px solid var(--glass-border);
+            border-radius: 10px;
+            color: var(--text-primary);
+            font-family: 'Poppins', sans-serif;
+        }
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--neon-green);
+        }
+        .form-actions {
+            text-align: right;
+            margin-top: -1rem;
+            margin-bottom: 1.5rem;
+        }
+        .form-actions a {
+            color: var(--neon-blue);
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+        .btn-primary {
+            width: 100%;
+            padding: 0.8rem;
+            border-radius: 10px;
+            border: none;
+            background: var(--neon-blue);
+            color: #fff;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        .btn-primary:hover {
+            background: #00A0D1;
+        }
+        .divider {
+            text-align: center;
+            margin: 1.5rem 0;
+            color: var(--text-secondary);
+        }
+        .btn-social {
+            width: 100%;
+            padding: 0.8rem;
+            border-radius: 10px;
+            border: 1px solid var(--glass-border);
+            background: none;
+            color: var(--text-primary);
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .btn-social i { margin-right: 0.8rem; }
+        .form-footer {
+            text-align: center;
+            margin-top: 1.5rem;
+            color: var(--text-secondary);
+        }
+        .form-footer a { color: var(--neon-blue); text-decoration: none; font-weight: 600; }
+        .hidden { display: none; }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+
+        @media (max-width: 992px) {
+            .hero h1 { font-size: 2.8rem; }
+            .hero p { font-size: 1.1rem; }
+        }
+        @media (max-width: 768px) {
+            .logo { font-size: 1rem; }
+            .nav-buttons .btn { padding: 0.5rem 1rem; }
+            .hero h1 { font-size: 2.2rem; }
+            .hero { padding-top: 10rem; text-align: center;}
+            .section-title { font-size: 2.2rem; }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div id="vanta-bg"></div>
+
+    <header>
+        <nav>
+            <a href="#" class="logo"><i class="fa-solid fa-chart-line"></i> AI Fitness Tracker</a>
+            <div class="nav-buttons">
+                <button class="btn" id="open-auth-modal">Login / Sign Up</button>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container hero-content">
+                <h1>Revolutionizing Personal Health with AI</h1>
+                <p>Track • Analyze • Transform – Your Fitness Journey Starts Here</p>
+                <a href="#features" class="btn">Get Started</a>
+            </div>
+        </section>
+
+        <section id="problem" class="container reveal">
+            <h2 class="section-title">The Health Gap: Bridging Inactivity</h2>
+            <div class="info-grid">
+                <div class="info-card">
+                    <i class="fa-solid fa-bed-pulse"></i>
+                    <h3>Rising Lifestyle Diseases</h3>
+                    <p>A global increase in lifestyle-related illnesses, driven by sedentary habits and insufficient physical activity.</p>
+                </div>
+                <div class="info-card">
+                    <i class="fa-solid fa-stopwatch-20"></i>
+                    <h3>Inaccurate Manual Tracking</h3>
+                    <p>Current manual fitness tracking methods are often imprecise, time-consuming, and fail to capture comprehensive data.</p>
+                </div>
+                <div class="info-card">
+                    <i class="fa-solid fa-battery-quarter"></i>
+                    <h3>Lack of Motivation</h3>
+                    <p>Users frequently struggle with sustained motivation due to the absence of personalized guidance and real-time feedback.</p>
+                </div>
+            </div>
+        </section>
+        
+        <section id="solution" class="container reveal">
+            <h2 class="section-title">Why an AI-Powered Solution?</h2>
+             <div class="info-grid">
+                <div class="info-card">
+                    <i class="fa-solid fa-globe"></i>
+                    <h3>Global Health Priority</h3>
+                    <p>Fitness and health are a growing global concern, creating a massive market for effective solutions.</p>
+                </div>
+                <div class="info-card">
+                    <i class="fa-solid fa-magnifying-glass-chart"></i>
+                    <h3>AI-Driven Insights</h3>
+                    <p>AI provides real-time, personalized insights into steps, calories burned, and workout effectiveness.</p>
+                </div>
+                <div class="info-card">
+                    <i class="fa-solid fa-hand-holding-dollar"></i>
+                    <h3>Accessible Coaching</h3>
+                    <p>Bridges the gap between professional fitness coaching and affordability for the average user.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="how-it-works" class="container reveal">
+            <h2 class="section-title">How It Works</h2>
+            <div class="how-it-works-grid">
+                <div class="step-card">
+                    <div class="step-number">01</div>
+                    <h3>Data Collection</h3>
+                    <p>The app seamlessly tracks your activities, from workouts to sleep patterns.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">02</div>
+                    <h3>AI Processing</h3>
+                    <p>Raw data is fed into AI models for analysis, pattern recognition, and trend identification.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">03</div>
+                    <h3>Personalized Insights</h3>
+                    <p>AI generates customized recommendations for workouts, nutrition, and recovery.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">04</div>
+                    <h3>Real-Time Feedback</h3>
+                    <p>Users receive instant, actionable feedback to optimize their fitness routines.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="dashboard" class="container reveal">
+            <h2 class="section-title">Your Daily Dashboard</h2>
+            <div class="dashboard-grid">
+                <div class="dashboard-card">
+                     <h3>Calories Remaining</h3>
+                     <div class="calories-circle">
+                         <div class="calories-inner">
+                            <div class="calories-value">3,720</div>
+                            <div class="calories-label">Remaining</div>
+                         </div>
+                     </div>
+                     <p>Goal = Food + Exercise</p>
+                </div>
+                <div class="dashboard-card">
+                    <h3>Track Your Steps</h3>
+                    <p style="font-size: 2.5rem; font-weight: 700; margin: 2rem 0;"><i class="fa-solid fa-shoe-prints"></i> 8,540</p>
+                    <a href="#" class="btn" style="background: none; padding: 0.8rem 1.5rem;">Connect to Steps</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="features" class="container reveal">
+            <h2 class="section-title">Key Features</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <i class="fa-solid fa-brain"></i>
+                    <h3>AI-Powered Personalization</h3>
+                    <p>Delivers dynamic workout plans and dietary suggestions tailored to your individual goals and progress.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fa-solid fa-star"></i>
+                    <h3>Motivation & Gamification</h3>
+                    <p>Engaging challenges, progress tracking, and reward systems to keep you consistently motivated.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fa-solid fa-chart-pie"></i>
+                    <h3>Progress Visualization</h3>
+                    <p>Intuitive dashboards to visualize fitness trends and celebrate milestones.</p>
+                    <div class="mini-graph"></div>
+                </div>
+                <div class="feature-card">
+                    <i class="fa-solid fa-mobile-screen-button"></i>
+                    <h3>Seamless Integration</h3>
+                    <p>Connects effortlessly with your favorite wearable devices and smartphones for ultimate convenience.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="discover" class="container reveal">
+            <h2 class="section-title">Discover More</h2>
+            <div class="discover-grid">
+                <div class="discover-card">
+                    <i class="fa-solid fa-moon"></i>
+                    <h3>Sleep</h3>
+                </div>
+                <div class="discover-card">
+                    <i class="fa-solid fa-utensils"></i>
+                    <h3>Recipes</h3>
+                </div>
+                <div class="discover-card">
+                    <i class="fa-solid fa-dumbbell"></i>
+                    <h3>Workouts</h3>
+                </div>
+                <div class="discover-card">
+                    <i class="fa-solid fa-link"></i>
+                    <h3>Sync Up</h3>
+                </div>
+                <div class="discover-card">
+                    <i class="fa-solid fa-user-group"></i>
+                    <h3>Friends</h3>
+                </div>
+                <div class="discover-card">
+                    <i class="fa-solid fa-users"></i>
+                    <h3>Community</h3>
+                </div>
+            </div>
+        </section>
+
+        <section id="impact" class="container reveal">
+            <h2 class="section-title">Our Impact</h2>
+            <div class="impact-grid">
+                <div class="impact-metric">
+                    <div class="value">35%</div>
+                    <div class="label">Reduction in Health Risks</div>
+                </div>
+                <div class="impact-metric">
+                    <div class="value">60%</div>
+                    <div class="label">Increase in Motivation</div>
+                </div>
+                <div class="impact-metric">
+                    <div class="value">9/10</div>
+                    <div class="label">Users Achieve Better Outcomes</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="future" class="container reveal">
+            <h2 class="section-title">Future Scope</h2>
+            <div class="future-carousel">
+                <div class="future-card">
+                    <i class="fa-solid fa-user-doctor"></i>
+                    <h3>AI Virtual Coaching</h3>
+                    <p>Development of a sophisticated virtual coach offering interactive support.</p>
+                </div>
+                <div class="future-card">
+                    <i class="fa-solid fa-utensils"></i>
+                    <h3>Advanced Diet Tracking</h3>
+                    <p>Integration of AI-powered nutritional analysis and smart meal planning.</p>
+                </div>
+                <div class="future-card">
+                    <i class="fa-solid fa-heart-pulse"></i>
+                    <h3>Preventive Health Insights</h3>
+                    <p>Predictive analytics for early detection of potential health risks and patterns.</p>
+                </div>
+                 <div class="future-card">
+                    <i class="fa-solid fa-link"></i>
+                    <h3>Expanded Wearable Integration</h3>
+                    <p>Compatibility with an even wider range of smart devices and health sensors.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-links">
+                <a href="#">About</a>
+                <a href="#">Community</a>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Contact Us</a>
+            </div>
+            <p>&copy; 2025 AI Fitness Tracker. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <div class="auth-modal-overlay" id="auth-modal-overlay">
+        <div class="auth-modal">
+            <button class="close-modal" id="close-auth-modal">&times;</button>
+            <div class="auth-toggle">
+                <button class="auth-toggle-btn active" id="show-login">Login</button>
+                <button class="auth-toggle-btn" id="show-signup">Signup</button>
+            </div>
+
+            <div id="login-form">
+                <form>
+                    <div class="form-group">
+                        <input type="email" placeholder="Email" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="password" placeholder="Password" required>
+                    </div>
+                    <div class="form-actions">
+                        <a href="#">Forgot password?</a>
+                    </div>
+                    <button type="submit" class="btn-primary">Login</button>
+                    <div class="form-footer">
+                        Don't have an account? <a href="#" id="login-to-signup">Signup</a>
+                    </div>
+                </form>
+                 <div class="divider">Or</div>
+                <button class="btn-social"><i class="fab fa-facebook"></i> Login with Facebook</button>
+                <button class="btn-social"><i class="fab fa-google"></i> Login with Google</button>
+            </div>
+
+            <div id="signup-form" class="hidden">
+                <form>
+                    <div class="form-group">
+                        <input type="email" placeholder="Email" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="password" placeholder="Create password" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="password" placeholder="Confirm password" required>
+                    </div>
+                    <button type="submit" class="btn-primary">Signup</button>
+                     <div class="form-footer">
+                        Already have an account? <a href="#" id="signup-to-login">Login</a>
+                    </div>
+                </form>
+                 <div class="divider">Or</div>
+                <button class="btn-social"><i class="fab fa-facebook"></i> Signup with Facebook</button>
+                <button class="btn-social"><i class="fab fa-google"></i> Signup with Google</button>
+            </div>
+        </div>
+    </div>
+
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            VANTA.NET({
+                el: "#vanta-bg",
+                mouseControls: true,
+                touchControls: true,
+                gyroControls: false,
+                minHeight: 200.00,
+                minWidth: 200.00,
+                scale: 1.00,
+                scaleMobile: 1.00,
+                color: 'hsl(158, 100%, 52%)',
+                backgroundColor: 'hsl(240, 29%, 8%)',
+                points: 12.00,
+                maxDistance: 25.00,
+                spacing: 18.00
+            });
+
+            const revealElements = document.querySelectorAll('.reveal');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            revealElements.forEach(elem => {
+                observer.observe(elem);
+            });
+
+            const openModalBtn = document.getElementById('open-auth-modal');
+            const closeModalBtn = document.getElementById('close-auth-modal');
+            const authModalOverlay = document.getElementById('auth-modal-overlay');
+            const showLoginBtn = document.getElementById('show-login');
+            const showSignupBtn = document.getElementById('show-signup');
+            const loginForm = document.getElementById('login-form');
+            const signupForm = document.getElementById('signup-form');
+            const loginToSignupLink = document.getElementById('login-to-signup');
+            const signupToLoginLink = document.getElementById('signup-to-login');
+
+            const showLogin = () => {
+                loginForm.classList.remove('hidden');
+                signupForm.classList.add('hidden');
+                showLoginBtn.classList.add('active');
+                showSignupBtn.classList.remove('active');
+            };
+
+            const showSignup = () => {
+                loginForm.classList.add('hidden');
+                signupForm.classList.remove('hidden');
+                showLoginBtn.classList.remove('active');
+                showSignupBtn.classList.add('active');
+            };
+
+            openModalBtn.addEventListener('click', () => authModalOverlay.classList.add('active'));
+            closeModalBtn.addEventListener('click', () => authModalOverlay.classList.remove('active'));
+            authModalOverlay.addEventListener('click', (e) => {
+                if (e.target === authModalOverlay) {
+                    authModalOverlay.classList.remove('active');
+                }
+            });
+
+            showLoginBtn.addEventListener('click', showLogin);
+            showSignupBtn.addEventListener('click', showSignup);
+            loginToSignupLink.addEventListener('click', (e) => {
+                e.preventDefault();
+                showSignup();
+            });
+            signupToLoginLink.addEventListener('click', (e) => {
+                e.preventDefault();
+                showLogin();
+            });
+        });
+    </script>
+
+</body>
+</html>
+
